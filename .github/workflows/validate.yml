@@ -1,10 +1,9 @@
 name: validate
 
 on:
+  # Every pull request: branch protection requires this check, so a filtered-out
+  # pull request (README only, say) could never merge.
   pull_request:
-    paths:
-      - "bucket/**.json"
-      - ".github/workflows/validate.yml"
   push:
     branches: [main]
     paths:
